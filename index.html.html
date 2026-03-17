@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparkle Jewels - Premium Collection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); 
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #2a1a3d 0%, #1a1a2e 70%);
+            position: relative;
+        }
+        .login-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: loginFloat 6s ease-in-out infinite;
+        }
+        @keyframes loginFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .login-container h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b35, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            font-family: 'Brush Script MT', cursive;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+        .login-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 1rem;
+        }
+        .login-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+        
+        /* Main Page - Hidden Initially */
+        .main-screen {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Header with Cursive Logo + Gems */
+        .main-header {
+            background: rgba(45, 51, 51, 0.755);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .cursive-logo {
+            text-align:"center";
+            font-family: 'Brush Script MT', cursive, 'Great Vibes', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ffd700, #ff1493, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes logoGlow {
+            from { filter: drop-shadow(0 0 10px #ffd700); }
+            to { filter: drop-shadow(0 0 25px #ff1493); }
+        }
+        .gem-images {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .gem {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            animation: gemRotate 4s linear infinite;
+        }
+        
+        @keyframes gemRotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-menu a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-menu a:hover {
+            background: rgba(255,215,0,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+        }
+        .user-name {
+            background: linear-gradient(45deg, #ffd700, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Main Body Content */
+        .main-body {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            background: #e4e3e6;
+        }
+        
+        /* Jewellery Showcase */
+        .jewellery-section {
+            display: grid;
+            gap: 3rem;
+        }
+        .jewellery-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: rgba(156, 203, 217, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 25px;
+            border: 1px solid rgba(165, 104, 198, 0.673);
+            transition: all 0.4s ease;
+        }
+        .jewellery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(255,215,0,0.3);
+        }
+        .jewellery-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+        }
+        
+        /* Necklace Animation */
+        .necklace .jewellery-img {
+            animation: necklaceFloat 5s ease-in-out infinite;
+        }
+        @keyframes necklaceFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(3deg); }
+            75% { transform: translateY(-20px) rotate(-2deg); }
+        }
+        
+        /* Ring Animation */
+        .ring .jewellery-img {
+            animation: necklaceFloat 5s ease-in-out infinite;
+        }
+        @keyframes ringSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .jewellery-info h3 {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .jewellery-info .price {
+            font-size: 1.8rem;
+            color: #ff1493;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .jewellery-info p {
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        .buy-btn {
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            color: #1a1a2e;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+        
+        /* About Section */
+        .about-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            height: fit-content;
+        }
+        .about-section h2 {
+            color: #ffd700;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-body {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem 1rem;
+            }
+            .jewellery-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+            .blink {
+                animation: blinker 1s step-start infinite;
+        }
+
+            @keyframes blinker {
+                50% {
+                opacity: 0;
+            }
+        }
+</style>
+
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <h1 class="blink"> Sparkle Jewels </h1>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>🙇‍♀️ Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>🔐 Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="login-btn">✨ Enter Jewellery World ✨</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Main Screen (Hidden Initially) -->
+    <div id="mainScreen" class="main-screen">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-section">
+                <h1 class="cursive-logo">Sparkle Jewels</h1>
+                <div class="gem-images">
+                    <div class="gem ruby"></div>
+                    <div class="gem diamond"></div>
+                    <div class="gem emerald"></div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#home">🏠 Home</a>
+                <a href="#profile" class="user-name" id="userName">Welcome, Guest*_*</a>
+                <a href="#settings">⚙️ Settings</a>
+                <a href="#" onclick="logout()">🚪 Logout</a>
+            </nav>
+        </header>
+        
+        <!-- Main Body -->
+        <div class="main-body">
+            <!-- Jewellery Showcase -->
+            <div class="jewellery-section">
+                <div class="jewellery-item necklace">
+                    <img src="data:image/jpeg;base64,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" alt="Gold Necklace" class="jewellery-img">
+                    <div class="jewellery-info">
+                        <h3>✨ Diamond Necklace</h3>
+                        <div class="price">₹1,25,000</div>
+                        <p>Exquisite pure diamond accents. Perfect for special occasions and everyday elegance.</p>
+                        <button class="buy-btn">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="jewellery-item ring">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHZTR9vLGerFlrqnL2Jp6aWt-8BibjlfMFpw&s" alt="Diamond Ring" class="jewellery-img">
+                    <div class="jewellery-info">
+                        <h3>💎 Diamond Ring</h3>
+                        <div class="price">₹85,000</div>
+                        <p>Stunning solitaire diamond ring set in platinum. Timeless design for eternal commitment.</p>
+                        <button class="buy-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About Section -->
+            <div class="about-section">
+                <h2>🌟 About Sparkle Jewels</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Welcome to Sparkle Jewels, Narnaund's premier jewellery destination. 
+                    We craft exquisite pieces using only the finest gold, diamonds, and gemstones.
+                </p>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; opacity: 0.9;">✅ 22K & 24K Pure Gold</li>
+                    <li style="margin-bottom: 1rem; opacity: 0.9;">✅ Certified Diamonds</li>
+                    <li style="margin-bottom: 1rem; opacity: 0.9;">✅ Lifetime Warranty</li>
+                    <li style="margin-bottom: 1rem; opacity: 0.9;">✅ Free Customization</li>
+                </ul>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="font-size: 1.3rem; color: #ffd700; font-weight: bold;">
+                        123 Jewel Street, Narnaund, Haryana
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const loginScreen = document.getElementById('loginScreen');
+        const mainScreen = document.getElementById('mainScreen');
+        const userName = document.getElementById('userName');
+        
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            const name = email.split('@')[0].replace(/\./g, ' ').replace(/[^\w\s]/g, '');
+            
+            userName.textContent = `Welcome, ${name.charAt(0).toUpperCase() + name.slice(1)}`;
+            
+            // Smooth transition to main screen
+            loginScreen.style.opacity = '0';
+            loginScreen.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                loginScreen.style.display = 'none';
+                mainScreen.style.display = 'block';
+                mainScreen.style.opacity = '0';
+                setTimeout(() => {
+                    mainScreen.style.opacity = '1';
+                    mainScreen.style.transform = 'translateY(0)';
+                }, 100);
+            }, 800);
+        });
+        
+        function logout() {
+            mainScreen.style.opacity = '0';
+            setTimeout(() => {
+                mainScreen.style.display = 'none';
+                loginScreen.style.display = 'flex';
+                loginScreen.style.opacity = '1';
+                loginScreen.style.transform = 'scale(1)';
+                loginForm.reset();
+            }, 500);
+        }
+    </script>
+    <!-- Jewellery Website Footer -->
+<footer style="background:#111; color:#eee; padding:40px 20px; font-family:'Segoe UI', sans-serif;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; max-width:1200px; margin:auto;">
+    
+    <!-- Brand -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h2 style="color:#d4af37;">YourJewels</h2>
+      <p>Crafted with elegance, worn with love.</p>
+    </div>
+    
+    <!-- Quick Links -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h3 style="color:#d4af37;">Quick Links</h3>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#" style="color:#eee; text-decoration:none;">Home</a></li>
+        <li><a href="#" style="color:#eee; text-decoration:none;">Shop Collections</a></li>
+        <li><a href="#" style="color:#eee; text-decoration:none;">About Us</a></li>
+        <li><a href="#" style="color:#eee; text-decoration:none;">Blog</a></li>
+        <li><a href="#" style="color:#eee; text-decoration:none;">Contact</a></li>
+      </ul>
+    </div>
+    
+    <!-- Customer Care -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h3 style="color:#d4af37;">Customer Care</h3>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#" style="color:#eee; text-decoration:none;">FAQs</a></li>
+        <li><a href="#" style="color:#eee; text-decoration:none;">Shipping & Returns</a></li>
+        <li><a href="#" style="color:#eee; text-decoration:none;">Warranty & Repairs</a></li>
+        <li><a href="#" style="color:#eee; text-decoration:none;">Track Your Order</a></li>
+      </ul>
+    </div>
+    
+    <!-- Newsletter -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h3 style="color:#d4af37;">Join Our Sparkle Club</h3>
+      <p>Exclusive offers & jewellery trends.</p>
+      <form>
+        <input type="email" placeholder="Enter your email" 
+               style="padding:10px; width:80%; border:none; border-radius:4px; margin-bottom:10px;">
+        <button type="submit" 
+                style="padding:10px 20px; background:#d4af37; color:#111; border:none; border-radius:4px; cursor:pointer;">
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Social Media -->
+  <div style="text-align:center; margin-top:30px;">
+    <a href="#" style="color:#d4af37; margin:0 10px; text-decoration:none;">Instagram</a> |
+    <a href="#" style="color:#d4af37; margin:0 10px; text-decoration:none;">Pinterest</a> |
+    <a href="#" style="color:#d4af37; margin:0 10px; text-decoration:none;">Facebook</a> |
+    <a href="#" style="color:#d4af37; margin:0 10px; text-decoration:none;">YouTube</a>
+  </div>
+  
+  <!-- Copyright -->
+  <div style="text-align:center; margin-top:20px; font-size:14px;">
+    © 2026 YourJewels. All Rights Reserved.
+  </div>
+</footer>
+</body>
+</html>
+
